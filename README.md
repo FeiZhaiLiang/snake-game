@@ -2,6 +2,7 @@
   <img src="https://img.shields.io/badge/python-3.8+-blue.svg" alt="Python">
   <img src="https://img.shields.io/badge/pygame-2.x-green.svg" alt="Pygame">
   <img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="License">
+  <img src="https://img.shields.io/badge/version-1.0.0-brightgreen.svg" alt="Version">
 </p>
 
 # Snake Game
@@ -103,6 +104,28 @@ All configurable parameters are at the top of [snake_game.py](snake_game.py):
 | `GRID_ROWS` | `20` | Number of rows |
 | `FPS` | `12` | Game speed (higher = faster) |
 | `COLOR_*` | see above | Custom color values |
+
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org/).
+
+```bash
+# Bump version and release
+python bump_version.py patch   # 1.0.0 -> 1.0.1 (bug fixes)
+python bump_version.py minor   # 1.0.0 -> 1.1.0 (new features)
+python bump_version.py major   # 1.0.0 -> 2.0.0 (breaking changes)
+```
+
+The script updates `VERSION`, `snake_game.py`, and prints the git commands:
+
+```bash
+git add VERSION snake_game.py
+git commit -m "Bump version to v1.0.1"
+git tag v1.0.1
+git push origin main --tags
+```
+
+Pushing a `v*` tag triggers the [release workflow](.github/workflows/release.yml) to create a GitHub Release automatically.
 
 ## License
 

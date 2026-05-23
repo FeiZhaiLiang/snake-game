@@ -3,6 +3,7 @@ import random
 import pygame
 
 # --- Constants ---
+VERSION = "1.0.0"
 CELL_SIZE = 30
 GRID_COLS = 20
 GRID_ROWS = 20
@@ -84,7 +85,7 @@ class Game:
     def __init__(self):
         pygame.init()
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
-        pygame.display.set_caption("Snake")
+        pygame.display.set_caption(f"Snake v{VERSION}")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.SysFont("consolas", 24)
         self.font_big = pygame.font.SysFont("consolas", 36)
