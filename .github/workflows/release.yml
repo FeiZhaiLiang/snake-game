@@ -7,7 +7,7 @@ on:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     permissions:
       contents: write
     steps:
@@ -19,14 +19,14 @@ jobs:
           python-version: "3.x"
 
       - name: Install dependencies
-        run: pip install pygame
+        run: pip install pygame pyinstaller
+
+      - name: Build exe
+        run: python build_exe.py
 
       - name: Create Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          VERSION=${GITHUB_REF#refs/tags/}
-          gh release create "$VERSION" \
-            --title "$VERSION" \
-            --generate-notes \
-            snake_game.py
+          $VERSION = $env:GITHUB_REF -replace 'refs/tags/', ''
+          gh release create $VERSION dist/Snake-$VERSION.exe --title $VERSION --generate-notes

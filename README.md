@@ -40,6 +40,15 @@ pip install pygame
 python snake_game.py
 ```
 
+### Build standalone exe
+
+```bash
+pip install pyinstaller
+python build_exe.py
+```
+
+Output: `dist/Snake-v1.0.0.exe` — no Python installation required.
+
 ## Controls
 
 | Key | Action |

@@ -42,9 +42,13 @@ def main():
     update_file(GAME_FILE, f'VERSION = "{old_version}"', f'VERSION = "{new_version}"')
 
     print(f"v{old_version} -> v{new_version}")
-    print(f'git add {VERSION_FILE} {GAME_FILE}')
+    print()
+    print("# Run these commands to release:")
+    print(f"python build_exe.py")
+    print(f"git add {VERSION_FILE} {GAME_FILE}")
     print(f'git commit -m "Bump version to v{new_version}"')
     print(f"git tag v{new_version}")
+    print(f"git push origin main --tags")
 
 
 if __name__ == "__main__":
